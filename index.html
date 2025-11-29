@@ -23,155 +23,355 @@
     html {
       scroll-behavior: smooth;
     }
+
+    /* Mobile menu slide-down animation */
+    #mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    #mobile-menu.open {
+      max-height: 400px; /* enough to show all links */
+    }
   </style>
 </head>
 
 <body class="bg-white text-gray-800">
 
   <!-- Header / Navigation -->
-  <nav class="w-full bg-white shadow-sm fixed top-0 left-0 z-50">
+  <nav class="w-full bg-white/90 backdrop-blur shadow-sm fixed top-0 left-0 z-50">
     <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <!-- Logo -->
       <h1 class="text-2xl font-bold text-primary">Denteeth</h1>
 
-      <div class="flex items-center gap-6 text-dark font-medium">
-  <!-- Desktop links -->
-  <div class="hidden md:flex items-center gap-6">
-    <a href="#home" class="nav-link hover:text-primary">Home</a>
-    <a href="#find-dentist" class="nav-link hover:text-primary">Find Dentists</a>
-    <a href="#for-dentists" class="nav-link hover:text-primary">For Dentists</a>
-    <a href="#about" class="nav-link hover:text-primary">About</a>
-  </div>
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex items-center gap-6 text-dark font-medium">
+        <a href="#home" class="nav-link hover:text-primary">Home</a>
+        <a href="#about" class="nav-link hover:text-primary">About</a>
+        <a href="#top-dentist" class="nav-link hover:text-primary">Top Dentists</a>
+        <button class="px-5 py-2 bg-white text-primary rounded-md hover:bg-green-100">
+          Sign Up
+        <button class="px-5 py-2 bg-primary text-white rounded-md hover:bg-primary/90">
+          Login
+        </button>
+      </div>
 
-  <button class="hidden md:block px-5 py-2 bg-primary text-white rounded-md hover:bg-primary/90">
-    Login
-  </button>
+      <!-- Mobile Hamburger -->
+      <button id="menu-btn" class="md:hidden flex flex-col gap-1 focus:outline-none">
+        <span class="w-7 h-[3px] bg-dark"></span>
+        <span class="w-7 h-[3px] bg-dark"></span>
+        <span class="w-7 h-[3px] bg-dark"></span>
+      </button>
+    </div>
 
-  <!-- Mobile Hamburger -->
-  <div class="md:hidden">
-    <button id="menu-btn" class="text-dark focus:outline-none">
-      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none"
-           viewBox="0 0 24 24" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round"
-              stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-      </svg>
-    </button>
-  </div>
-</div>
-
-<!-- Mobile Menu -->
-<div id="mobile-menu" class="hidden md:hidden bg-white shadow-md">
-  <a href="#home" class="block px-6 py-3 nav-link hover:text-primary border-b">Home</a>
-  <a href="#find-dentist" class="block px-6 py-3 nav-link hover:text-primary border-b">Find Dentists</a>
-  <a href="#for-dentists" class="block px-6 py-3 nav-link hover:text-primary border-b">For Dentists</a>
-  <a href="#about" class="block px-6 py-3 nav-link hover:text-primary">About</a>
-  <button class="w-full px-6 py-3 bg-primary text-white hover:bg-primary/90 mt-2 rounded-md">Login</button>
-</div>
-
+    <!-- Mobile Menu (slide down) -->
+    <div id="mobile-menu" class="md:hidden bg-white border-t shadow-sm px-6 space-y-3">
+      <a href="#home" class="block nav-link py-2">Home</a>
+      <a href="#find-dentist" class="block nav-link py-2">How It Works</a>
+      <a href="#for-dentists" class="block nav-link py-2">Top Dentists</a>
+      <a href="#testimonials" class="block nav-link py-2">Testimonials</a>
+      <a href="#about" class="block nav-link py-2">About</a>
+      <button class="w-full my-2 py-2 bg-primary text-white rounded-md hover:bg-primary/90">
+        Login
+      </button>
     </div>
   </nav>
 
   <!-- Hero Section / Home -->
-  <header id="home" class="bg-primary pt-32 pb-20 text-white">
-    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between">
-      <div class="md:w-1/2">
-        <h1 class="text-4xl md:text-5xl font-bold leading-tight">
-          Find The Right Dentist for Your Smile — Fast & Easy
-        </h1>
-        <p class="mt-4 text-lg md:text-xl max-w-md text-white/90">
-          Search verified dentists by location, specialties, and patient reviews.
-          Trusted care begins here.
-        </p>
-        <div class="mt-6 flex flex-col sm:flex-row gap-3">
-          <input
-            type="text"
-            placeholder="Enter your city or area"
-            class="px-4 py-3 w-full sm:w-60 rounded-md text-dark"
-          />
-          <button class="px-6 py-3 bg-dark text-white rounded-md hover:bg-black/80">
-            Search Dentists
-          </button>
-        </div>
+  <header id="home" class="relative w-full h-[90vh] flex items-center justify-center overflow-hidden">
+
+  <!-- Video background -->
+  <video 
+    autoplay 
+    muted 
+    loop 
+    playsinline 
+    class="absolute inset-0 w-full h-full object-cover"
+  >
+    <source src="Cover_Video.mp4" type="video/mp4" />
+  </video>
+
+  <!-- Dark overlay for contrast -->
+  <div class="absolute inset-0 bg-black/40"></div>
+
+  <!-- HERO CONTENT -->
+  <div class="relative z-10 max-w-5xl mx-auto px-6 text-center text-white">
+
+    <span class="inline-flex items-center px-3 py-1 rounded-full bg-green/10 border border-green/20 text-sm mb-4">
+      Your Trusted Dentist Marketplace
+    </span>
+
+    <h1 class="text-4xl md:text-5xl font-bold leading-tight">
+      Find Trusted Dentists Near You in Minutes
+    </h1>
+
+    <p class="mt-4 text-lg md:text-xl max-w-2xl mx-auto text-white/90">
+      Compare verified dentists by location, specialty, and patient reviews. Book with confidence, not guesswork.
+    </p>
+
+    <!-- Search area -->
+    <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+      <input
+        type="text"
+        placeholder="Enter your city or area"
+        class="px-4 py-3 w-full sm:w-64 rounded-md text-dark bg-white border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary"
+      />
+      <select
+        class="px-4 py-3 w-full sm:w-52 rounded-md text-dark bg-white border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary"
+      >
+        <option value="">Select specialty</option>
+        <option>General Dentistry</option>
+        <option>Orthodontics</option>
+        <option>Implants</option>
+        <option>Cosmetic Dentistry</option>
+      </select>
+      <button class="px-6 py-3 bg-primary text-white rounded-md hover:bg-primary/90">
+        Search Dentists
+      </button>
+    </div>
+
+    <!-- Stats -->
+    <div class="mt-10 flex flex-wrap justify-center gap-6 text-sm text-white/90">
+      <div>
+        <p class="font-semibold text-white text-lg">500+</p>
+        <p>Patients matched</p>
       </div>
-      <div class="md:w-1/2 mt-10 md:mt-0">
-        <img src="D1.jpg" alt="Dentist" class="rounded-lg shadow-xl" />
+      <div>
+        <p class="font-semibold text-white text-lg">100+</p>
+        <p>Verified dentists</p>
+      </div>
+      <div>
+        <p class="font-semibold text-white text-lg">4.8★</p>
+        <p>Average rating</p>
       </div>
     </div>
-  </header>
 
-  <!-- Find Dentist Section -->
+  </div>
+</header>
+
+  <!-- How It Works / Find Dentist Section -->
   <section id="find-dentist" class="max-w-7xl mx-auto px-6 py-16">
-    <h2 class="text-3xl font-bold text-center mb-12 text-dark">How Denteeth Works</h2>
+    <h2 class="text-3xl font-bold text-center mb-4 text-dark">How Denteeth Works</h2>
+    <p class="text-center text-gray-600 max-w-2xl mx-auto mb-12">
+      In just a few steps, find a dentist that matches your needs, budget, and location.
+    </p>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
-      <div class="text-center">
+      <div class="text-center bg-white rounded-xl shadow-sm p-8 hover:shadow-md transition">
         <div class="text-5xl text-primary mb-4">🔍</div>
         <h3 class="text-xl font-semibold mb-2">Search Dentists</h3>
-        <p>Find dentists by location, specialty, pricing, or patient reviews.</p>
+        <p class="text-gray-600">Filter by city, specialty, pricing, and availability to see only relevant options.</p>
       </div>
-      <div class="text-center">
+      <div class="text-center bg-white rounded-xl shadow-sm p-8 hover:shadow-md transition">
         <div class="text-5xl text-primary mb-4">📋</div>
         <h3 class="text-xl font-semibold mb-2">Compare & Choose</h3>
-        <p>View profiles, services, clinic photos, pricing, and ratings.</p>
+        <p class="text-gray-600">View clinic photos, services, transparent pricing, and real patient reviews.</p>
       </div>
-      <div class="text-center">
+      <div class="text-center bg-white rounded-xl shadow-sm p-8 hover:shadow-md transition">
         <div class="text-5xl text-primary mb-4">📅</div>
         <h3 class="text-xl font-semibold mb-2">Book Appointment</h3>
-        <p>Contact or book directly with your chosen dentist.</p>
+        <p class="text-gray-600">Connect directly with the dentist and book a time that works for you.</p>
       </div>
     </div>
   </section>
 
   <!-- Top Dentists -->
-  <section id="for-dentists" class="bg-gray-50 py-16">
+  <section id="top-dentists" class="py-16 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-6">
+    <h2 class="text-3xl font-bold text-gray-800 text-center mb-10">
+      Top Dentists Near You
+    </h2>
+
+    <!-- HORIZONTAL SCROLL CAROUSEL -->
+    <div class="flex overflow-x-auto gap-6 pb-4 scrollbar-hide snap-x snap-mandatory">
+
+      <!-- CARD TEMPLATE (10 CARDS) -->
+
+      <!-- CARD 1 -->
+      <div class="min-w-[260px] bg-white rounded-xl shadow-md hover:shadow-lg transition p-4 snap-center">
+        <img src="D1.jpg" class="w-full h-40 object-cover rounded-lg" />
+        <div class="mt-3">
+          <h3 class="text-lg font-semibold text-gray-800">Dr. Aisha Morgan</h3>
+          <p class="text-gray-500 text-sm">Toronto, Canada</p>
+          <p class="mt-2 text-green-600 font-semibold">$65 – $120</p>
+          <div class="flex items-center mt-1 text-yellow-500 text-sm">
+            ⭐⭐⭐⭐⭐ <span class="ml-2 text-gray-500">4.9 (142)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="min-w-[260px] bg-white rounded-xl shadow-md hover:shadow-lg transition p-4 snap-center">
+        <img src="D2.jpg" class="w-full h-40 object-cover rounded-lg" />
+        <div class="mt-3">
+          <h3 class="text-lg font-semibold text-gray-800">Dr. Emmanuel Obi</h3>
+          <p class="text-gray-500 text-sm">New York, USA</p>
+          <p class="mt-2 text-green-600 font-semibold">$80 – $200</p>
+          <div class="flex items-center mt-1 text-yellow-500 text-sm">
+            ⭐⭐⭐⭐☆ <span class="ml-2 text-gray-500">4.6 (98)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="min-w-[260px] bg-white rounded-xl shadow-md hover:shadow-lg transition p-4 snap-center">
+        <img src="D3.jpg" class="w-full h-40 object-cover rounded-lg" />
+        <div class="mt-3">
+          <h3 class="text-lg font-semibold text-gray-800">Dr. Sarah Bello</h3>
+          <p class="text-gray-500 text-sm">Vancouver, Canada</p>
+          <p class="mt-2 text-green-600 font-semibold">$40 – $90</p>
+          <div class="flex items-center mt-1 text-yellow-500 text-sm">
+            ⭐⭐⭐⭐⭐ <span class="ml-2 text-gray-500">4.8 (207)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 4 -->
+      <div class="min-w-[260px] bg-white rounded-xl shadow-md hover:shadow-lg transition p-4 snap-center">
+        <img src="D4.jpg" class="w-full h-40 object-cover rounded-lg" />
+        <div class="mt-3">
+          <h3 class="text-lg font-semibold text-gray-800">Dr. Kelvin Adu</h3>
+          <p class="text-gray-500 text-sm">London, UK</p>
+          <p class="mt-2 text-green-600 font-semibold">$150 – $350</p>
+          <div class="flex items-center mt-1 text-yellow-500 text-sm">
+            ⭐⭐⭐⭐☆ <span class="ml-2 text-gray-500">4.7 (120)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 5 -->
+      <div class="min-w-[260px] bg-white rounded-xl shadow-md hover:shadow-lg transition p-4 snap-center">
+        <img src="D5.jpg" class="w-full h-40 object-cover rounded-lg" />
+        <div class="mt-3">
+          <h3 class="text-lg font-semibold text-gray-800">Dr. Grace Chukwu</h3>
+          <p class="text-gray-500 text-sm">Houston, USA</p>
+          <p class="mt-2 text-green-600 font-semibold">$50 – $110</p>
+          <div class="flex items-center mt-1 text-yellow-500 text-sm">
+            ⭐⭐⭐⭐⭐ <span class="ml-2 text-gray-500">4.9 (76)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 6 -->
+      <div class="min-w-[260px] bg-white rounded-xl shadow-md hover:shadow-lg transition p-4 snap-center">
+        <img src="D6.jpg" class="w-full h-40 object-cover rounded-lg" />
+        <div class="mt-3">
+          <h3 class="text-lg font-semibold text-gray-800">Dr. Rahim Khan</h3>
+          <p class="text-gray-500 text-sm">Chicago, USA</p>
+          <p class="mt-2 text-green-600 font-semibold">$70 – $150</p>
+          <div class="flex items-center mt-1 text-yellow-500 text-sm">
+            ⭐⭐⭐⭐☆ <span class="ml-2 text-gray-500">4.6 (132)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 7 -->
+      <div class="min-w-[260px] bg-white rounded-xl shadow-md hover:shadow-lg transition p-4 snap-center">
+        <img src="D7.jpg" class="w-full h-40 object-cover rounded-lg" />
+        <div class="mt-3">
+          <h3 class="text-lg font-semibold text-gray-800">Dr. Olivia Turner</h3>
+          <p class="text-gray-500 text-sm">Birmingham, UK</p>
+          <p class="mt-2 text-green-600 font-semibold">$90 – $180</p>
+          <div class="flex items-center mt-1 text-yellow-500 text-sm">
+            ⭐⭐⭐⭐☆ <span class="ml-2 text-gray-500">4.5 (64)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 8 -->
+      <div class="min-w-[260px] bg-white rounded-xl shadow-md hover:shadow-lg transition p-4 snap-center">
+        <img src="D8.jpg" class="w-full h-40 object-cover rounded-lg" />
+        <div class="mt-3">
+          <h3 class="text-lg font-semibold text-gray-800">Dr. Michael Lee</h3>
+          <p class="text-gray-500 text-sm">Los Angeles, USA</p>
+          <p class="mt-2 text-green-600 font-semibold">$110 – $220</p>
+          <div class="flex items-center mt-1 text-yellow-500 text-sm">
+            ⭐⭐⭐⭐⭐ <span class="ml-2 text-gray-500">4.9 (188)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 9 -->
+      <div class="min-w-[260px] bg-white rounded-xl shadow-md hover:shadow-lg transition p-4 snap-center">
+        <img src="D9.jpg" class="w-full h-40 object-cover rounded-lg" />
+        <div class="mt-3">
+          <h3 class="text-lg font-semibold text-gray-800">Dr. Hannah Scott</h3>
+          <p class="text-gray-500 text-sm">Manchester, UK</p>
+          <p class="mt-2 text-green-600 font-semibold">$60 – $140</p>
+          <div class="flex items-center mt-1 text-yellow-500 text-sm">
+            ⭐⭐⭐⭐☆ <span class="ml-2 text-gray-500">4.7 (150)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 10 -->
+      <div class="min-w-[260px] bg-white rounded-xl shadow-md hover:shadow-lg transition p-4 snap-center">
+        <img src="D10.jpg" class="w-full h-40 object-cover rounded-lg" />
+        <div class="mt-3">
+          <h3 class="text-lg font-semibold text-gray-800">Dr. Jason Miller</h3>
+          <p class="text-gray-500 text-sm">Ottawa, Canada</p>
+          <p class="mt-2 text-green-600 font-semibold">$75 – $160</p>
+          <div class="flex items-center mt-1 text-yellow-500 text-sm">
+            ⭐⭐⭐⭐⭐ <span class="ml-2 text-gray-500">4.9 (96)</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  <!-- Testimonials Section -->
+  <section id="testimonials" class="py-16 bg-white">
     <div class="max-w-7xl mx-auto px-6">
-      <h2 class="text-3xl font-bold text-center mb-12 text-dark">
-        Top Rated Dentists on Denteeth
-      </h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10">
-        <!-- Dentist Card 1 -->
-        <div class="bg-white shadow-md rounded-lg overflow-hidden">
-          <img src="D4.jpg" class="w-full h-48 object-cover" />
-          <div class="p-6">
-            <h3 class="text-xl font-semibold text-dark">Dr. Jane Doe</h3>
-            <p class="text-gray-600">Cosmetic Dentistry, Implants</p>
-            <div class="flex items-center mt-2">
-              <span class="text-yellow-500">★★★★★</span>
-              <span class="ml-2 text-gray-700">(120 reviews)</span>
+      <h2 class="text-3xl font-bold text-center text-dark mb-4">What Patients Are Saying</h2>
+      <p class="text-center text-gray-600 max-w-2xl mx-auto mb-12">
+        Real experiences from patients who found their dentists through Denteeth.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-gray-50 rounded-2xl p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <p class="text-gray-700 text-sm">
+            “I found a wonderful cosmetic dentist in less than 10 minutes. The reviews were accurate and the experience was smooth.”
+          </p>
+          <div class="mt-4 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">
+              A
             </div>
-            <button class="mt-4 w-full py-2 bg-primary text-white rounded-md hover:bg-primary/90">
-              View Profile
-            </button>
+            <div>
+              <p class="font-semibold text-sm">Amaka O.</p>
+              <p class="text-xs text-gray-500">Lagos</p>
+            </div>
           </div>
         </div>
 
-        <!-- Dentist Card 2 -->
-        <div class="bg-white shadow-md rounded-lg overflow-hidden">
-          <img src="D3.jpg" class="w-full h-48 object-cover" />
-          <div class="p-6">
-            <h3 class="text-xl font-semibold text-dark">Dr. John Smith</h3>
-            <p class="text-gray-600">Teeth Whitening, General Dentistry</p>
-            <div class="flex items-center mt-2">
-              <span class="text-yellow-500">★★★★☆</span>
-              <span class="ml-2 text-gray-700">(89 reviews)</span>
+        <div class="bg-gray-50 rounded-2xl p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <p class="text-gray-700 text-sm">
+            “I compared three dentists before choosing one for my son’s braces. Pricing and reviews helped a lot.”
+          </p>
+          <div class="mt-4 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">
+              K
             </div>
-            <button class="mt-4 w-full py-2 bg-primary text-white rounded-md hover:bg-primary/90">
-              View Profile
-            </button>
+            <div>
+              <p class="font-semibold text-sm">Kelechi N.</p>
+              <p class="text-xs text-gray-500">Abuja</p>
+            </div>
           </div>
         </div>
 
-        <!-- Dentist Card 3 -->
-        <div class="bg-white shadow-md rounded-lg overflow-hidden">
-          <img src="D2.jpg" class="w-full h-48 object-cover" />
-          <div class="p-6">
-            <h3 class="text-xl font-semibold text-dark">Dr. Emily Lee</h3>
-            <p class="text-gray-600">Orthodontics, Braces</p>
-            <div class="flex items-center mt-2">
-              <span class="text-yellow-500">★★★★★</span>
-              <span class="ml-2 text-gray-700">(150 reviews)</span>
+        <div class="bg-gray-50 rounded-2xl p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <p class="text-gray-700 text-sm">
+            “I loved how transparent everything was. I knew the cost, location, and rating before stepping into the clinic.”
+          </p>
+          <div class="mt-4 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">
+              T
             </div>
-            <button class="mt-4 w-full py-2 bg-primary text-white rounded-md hover:bg-primary/90">
-              View Profile
-            </button>
+            <div>
+              <p class="font-semibold text-sm">Tomi L.</p>
+              <p class="text-xs text-gray-500">Port Harcourt</p>
+            </div>
           </div>
         </div>
       </div>
@@ -228,30 +428,83 @@
   </section>
 
   <!-- Footer -->
-  <footer class="bg-gray-900 text-gray-300 py-10">
-    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between">
+  <footer class="bg-gray-900 text-gray-300 py-12">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-10">
       <div>
-        <h3 class="text-xl text-white font-semibold mb-2">Denteeth</h3>
-        <p>Your trusted dentist marketplace.</p>
+        <h3 class="text-xl text-white font-semibold mb-3">Denteeth</h3>
+        <p class="text-sm text-gray-400">
+          Denteeth connects patients with trusted, verified dentists for every dental need.
+        </p>
       </div>
-      <div class="mt-6 md:mt-0 space-y-2">
-        <a href="#" class="hover:text-white">About Us</a><br>
-        <a href="#" class="hover:text-white">Register as Dentist</a><br>
-        <a href="#" class="hover:text-white">Support</a><br>
-        <a href="#" class="hover:text-white">Terms & Privacy</a>
+
+      <div>
+        <h4 class="text-sm font-semibold text-white mb-3 uppercase tracking-wide">For Patients</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#find-dentist" class="hover:text-white">Find a dentist</a></li>
+          <li><a href="#testimonials" class="hover:text-white">Patient stories</a></li>
+          <li><a href="#home" class="hover:text-white">How it works</a></li>
+        </ul>
       </div>
+
+      <div>
+        <h4 class="text-sm font-semibold text-white mb-3 uppercase tracking-wide">For Dentists</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#" class="hover:text-white">List your practice</a></li>
+          <li><a href="#" class="hover:text-white">Pricing</a></li>
+          <li><a href="#" class="hover:text-white">Support</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-sm font-semibold text-white mb-3 uppercase tracking-wide">Stay updated</h4>
+        <p class="text-sm text-gray-400 mb-3">Get tips on choosing dentists and maintaining oral health.</p>
+        <div class="flex gap-2">
+          <input
+            type="email"
+            placeholder="Enter your email"
+            class="px-3 py-2 rounded-md text-sm bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary flex-1"
+          />
+          <button class="px-4 py-2 bg-primary text-white text-sm rounded-md hover:bg-primary/90">
+            Join
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 mt-8 border-t border-gray-800 pt-4 flex flex-col md:flex-row justify-between text-xs text-gray-500">
+      <p>© <span id="year"></span> Denteeth. All rights reserved.</p>
+      <p>
+        <a href="#" class="hover:text-white">Terms</a> ·
+        <a href="#" class="hover:text-white">Privacy</a>
+      </p>
     </div>
   </footer>
 
-  <!-- Active Nav JS -->
+  <!-- JS -->
   <script>
+    // Mobile menu slide-down toggle
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+
+    // Close mobile menu when clicking a link
+    document.querySelectorAll('#mobile-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+      });
+    });
+
+    // Active Nav Highlight on Scroll
     const sections = document.querySelectorAll('header, section');
     const navLinks = document.querySelectorAll('.nav-link');
 
     window.addEventListener('scroll', () => {
       let current = '';
       sections.forEach(section => {
-        const sectionTop = section.offsetTop - 80;
+        const sectionTop = section.offsetTop - 120;
         if (pageYOffset >= sectionTop) {
           current = section.getAttribute('id');
         }
@@ -259,11 +512,14 @@
 
       navLinks.forEach(link => {
         link.classList.remove('text-primary', 'font-bold');
-        if (link.getAttribute('href') === '#' + current) {
+        if (current && link.getAttribute('href') === '#' + current) {
           link.classList.add('text-primary', 'font-bold');
         }
       });
     });
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 
 </body>
